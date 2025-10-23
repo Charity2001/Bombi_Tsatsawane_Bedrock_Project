@@ -2,7 +2,8 @@ import os
 import boto3
 from botocore.exceptions import ClientError
 
-def upload_files_to_s3(folder_path, bucket_name, prefix=""):
+def upload_files_to_s3(folder_path, bucket_name = "my-bedrock-docs-2001"
+, prefix=""):
     # Initialize S3 client
     s3_client = boto3.client('s3')
 
@@ -32,8 +33,8 @@ if __name__ == "__main__":
     folder_path = "spec-sheets"
     
     # S3 bucket name
-    bucket_name = "bedrock-kb-975050171524"  # Replace with your actual bucket name
-    
+    bucket_name = "my-bedrock-docs-2001"
+
     # S3 prefix (optional)
     prefix = "spec-sheets" 
     

@@ -5,13 +5,13 @@ import json
 # Initialize AWS Bedrock client
 bedrock = boto3.client(
     service_name='bedrock-runtime',
-    region_name='us-west-2'  # Replace with your AWS region
+    region_name='us-west-1'  # Replace with your AWS region
 )
 
 # Initialize Bedrock Knowledge Base client
 bedrock_kb = boto3.client(
     service_name='bedrock-agent-runtime',
-    region_name='us-west-2'  # Replace with your AWS region
+    region_name='us-west-1'  # Replace with your AWS region
 )
 
 def valid_prompt(prompt, model_id):
@@ -43,7 +43,7 @@ def valid_prompt(prompt, model_id):
         ]
 
         response = bedrock.invoke_model(
-            modelId=model_id,
+            modelId = "anthropic.claude-sonnet-4-20250514-v1:0",
             contentType='application/json',
             accept='application/json',
             body=json.dumps({
@@ -57,7 +57,7 @@ def valid_prompt(prompt, model_id):
         category = json.loads(response['body'].read())['content'][0]["text"]
         print(category)
         
-        if category.lower().strip() == "category e":
+        if category.lower().strip() == ["category e", "category c"]:
             return True
         else:
             return False
